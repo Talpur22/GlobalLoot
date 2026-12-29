@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GlobalLoot: game deals and free games</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef1fb;--card:#fff;--ink:#151a3a;--line:#c9cfea}
+@media(prefers-color-scheme:dark){:root{--bg:#141833;--card:#1e2347;--ink:#eef0ff;--line:#353c6e}}
+body{margin:0 auto;max-width:900px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+a{color:inherit;font-weight:700}
+input,select{font:inherit;padding:10px;margin:0 8px 8px 0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+article>img{width:100%;aspect-ratio:2/1;object-fit:contain}
+.tag{background:#ffd23f;color:#151a3a;padding:2px 8px;border-radius:4px}
+.vpn img{width:32px;height:32px;vertical-align:middle;margin-right:8px}
+</style></head><body>
+<h1>GlobalLoot</h1><p id="status">Loading deals…</p>
+<input id="q" type="search" placeholder="Search games" aria-label="Search games">
+<select id="f" aria-label="Show"><option value="all">All deals</option><option value="free">Free</option><option value="cheap">Under $5</option></select>
+<div class="grid" id="list"></div>
+<p>Country prices are Steam prices converted to US dollars. Buy in your own region: using a VPN to get another region’s price breaks Steam’s rules.</p>
+<h2>Free VPN plans</h2><div class="grid" id="vpns"></div>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,text,p)=>Object.assign(document.createElement(t),{textContent:text||""},p);
+const link=(text,href)=>el("a",text,{href,target:"_blank",rel:"noopener"});
+let games=[];
+function draw(){
+  const q=$("q").value.toLowerCase(),f=$("f").value;
+  const shown=games.filter(g=>g.title.toLowerCase().includes(q)&&(f==="all"||(f==="free"?g.price===0:g.price<5)));
+  $("list").replaceChildren(...shown.map(g=>{
+    const a=el("article"),v=el("p");
+    v.append(el("span",g.verdict,{className:"tag"}));
+    a.append(el("img","",{src:g.image,alt:g.title,loading:"lazy"}),el("h3",g.title),
+      el("p",`${g.store}: ${g.price?"$"+g.price.toFixed(2):"Free"} (${g.off}% off)`),v,el("p",g.text));
+    const prices=Object.entries(g.prices).sort((x,y)=>x[1]-y[1]);
+    if(prices.length){
+      const d=el("details");
+      d.append(el("summary",`Steam by country, lowest: ${prices[0][0]}`),...prices.map(([c,p])=>el("div",`${c}: $${p}`)));
+      a.append(d);
+    }
+    a.append(el("p"),link("Go to deal",g.url));
+    return a;
+  }));
+}
+[["Proton VPN","protonvpn.com","Unlimited data, one device. Best for everyday use."],
+ ["Windscribe","windscribe.com","About 10 GB a month with email. Good for many devices."],
+ ["PrivadoVPN","privadovpn.com","10 GB every 30 days. Lets you pick from its free locations."],
+ ["TunnelBear","tunnelbear.com","2 GB a month. Simple, for light use."]].forEach(([n,d,t])=>{
+  const a=el("article",null,{className:"vpn"}),h=el("h3");
+  h.append(el("img","",{src:`https://www.google.com/s2/favicons?domain=${d}&sz=64`,alt:""}),link(n,"https://"+d));
+  a.append(h,el("p",t));$("vpns").append(a);
+});
+$("q").oninput=$("f").onchange=draw;
+fetch("deals.json",{cache:"no-store"}).then(r=>r.json()).then(data=>{
+  games=data.games;$("status").textContent="Updated "+new Date(data.updated).toLocaleString();draw();
+}).catch(()=>$("status").textContent="No deals yet. Run the bot once, then reload.");
+</script></body></html>
