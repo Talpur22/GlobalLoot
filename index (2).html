@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LootOrbit: Game Deals, Free Games and Steam Price Comparison</title>
+<meta name="description" content="LootOrbit finds PC game deals, free Epic and Steam games, Steam prices by country, free software and free VPN plans.">
+<meta property="og:title" content="LootOrbit: Game Deals and Free Games">
+<meta property="og:description" content="Great games, smaller prices. Find deals and freebies.">
+<style>
+:root{color-scheme:light dark;--bg:#f1f2fb;--card:#fff;--ink:#171a35;--mute:#585e82;--line:#d5d8ee;--accent:#5b3df5}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1020;--card:#191c33;--ink:#eef0ff;--mute:#a7acd0;--line:#2c3054;--accent:#8c76ff}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(120deg,#2b1a8f,#6a2cd8 60%,#c42f8f);color:#fff;border-radius:20px;padding:44px 24px;text-align:center}
+header h1{margin:0;font-size:clamp(2.4rem,7vw,4rem);letter-spacing:-.02em}header p{margin:8px 0 0;font-size:1.15rem}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+input,select{font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+article{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:transform .2s,box-shadow .2s}
+article:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0004;border-color:var(--accent)}
+article>img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;background:#0002}
+h3{margin:12px 0 0;line-height:1.3}article p{margin:6px 0}article p,details{color:var(--mute)}
+.tag{background:#ffd23f;color:#171a35;font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:999px}
+a{color:var(--accent);font-weight:700}
+article>a{margin-top:auto;display:block;text-align:center;background:#5b3df5;color:#fff;text-decoration:none;padding:11px;border-radius:10px}
+.vpn img{width:32px;height:32px;vertical-align:middle;margin-right:8px}
+h2{margin-top:40px}
+@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
+header{position:relative;overflow:hidden;box-shadow:0 10px 0 #1b1060,0 24px 40px #0006}
+header h1{text-shadow:0 1px #c9c2ff,0 2px #a99cf0,0 3px #8b7be0,0 4px #6c5ac8,0 10px 16px #0008}
+.cube{position:absolute;top:50%;left:7%;width:56px;height:56px;margin-top:-28px;transform-style:preserve-3d;animation:spin 9s linear infinite}
+.cube.r{left:auto;right:7%;animation-direction:reverse}
+.cube i{position:absolute;inset:0;border:2px solid #fff;background:#ffffff22;border-radius:8px}
+.cube i:nth-child(1){transform:translateZ(28px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(28px)}
+.cube i:nth-child(3){transform:rotateY(90deg) translateZ(28px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(28px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(28px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(28px)}
+@keyframes spin{from{transform:rotateX(0) rotateY(0)}to{transform:rotateX(360deg) rotateY(360deg)}}
+article{box-shadow:0 6px 0 var(--line),0 12px 20px #0003}
+@media(max-width:600px){.cube{display:none}}
+@media(prefers-reduced-motion:reduce){.cube{animation:none}}
+header{padding:72px 24px;background:radial-gradient(1.5px 1.5px at 20px 30px,#fff 50%,transparent 51%) 0 0/110px 90px,radial-gradient(1px 1px at 60px 70px,#fff 50%,transparent 51%) 0 0/170px 130px,linear-gradient(120deg,#0b0b3b,#4b1fb8,#c4268a,#ff7a45,#4b1fb8);background-size:110px 90px,170px 130px,300% 300%;animation:flow 14s ease-in-out infinite alternate}
+@keyframes flow{from{background-position:0 0,0 0,0 50%}to{background-position:110px 90px,-170px 130px,100% 50%}}
+header nav{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+header nav a{color:#fff;text-decoration:none;padding:11px 22px;border:2px solid #fff;border-radius:999px}
+header nav a:first-child{background:#ffd23f;border-color:#ffd23f;color:#171a35}
+@media(prefers-reduced-motion:reduce){header{animation:none}}
+.mascot{position:fixed;right:14px;bottom:14px;width:84px;z-index:5;pointer-events:none;animation:bob 3s ease-in-out infinite}
+.mascot .eye{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes bob{50%{translate:0 -14px;rotate:4deg}}@keyframes blink{46%,54%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@keyframes rise{from{opacity:0;translate:0 60px;scale:.9}to{opacity:1;translate:0 0;scale:1}}
+@keyframes grow{from{scale:0 1}to{scale:1 1}}
+@supports (animation-timeline:view()){
+body::after{content:"";position:fixed;top:0;left:0;right:0;height:5px;background:#ffd23f;transform-origin:left;animation:grow linear;animation-timeline:scroll(root);z-index:10}}
+html{scroll-behavior:smooth}
+@media(max-width:600px){.mascot{width:56px}}
+@media(prefers-reduced-motion:reduce){.mascot,.mascot .eye,article,h2{animation:none}body::after{display:none}html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cube r" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><h1>🪐 LootOrbit</h1><p>Game deals and free games from around the world</p><nav><a href="#list">🔥 See deals</a><a href="#software">🎁 Free software</a></nav></header>
+<p><a href="#list">Games</a> · <a href="#software">Free software</a> · <a href="#students">Students</a> · <a href="#offers">Discounts</a> · <a href="#vpn">VPNs</a></p>
+<p id="status">Loading deals…</p><div class="bar">
+<input id="q" type="search" placeholder="Search games" aria-label="Search games">
+<select id="f" aria-label="Show"><option value="all">All deals</option><option value="free">Free</option><option value="cheap">Under $5</option></select>
+</div>
+<div class="grid" id="list"></div>
+<p>Country prices are Steam prices converted to US dollars. Buy in your own region: using a VPN to get another region’s price breaks Steam’s rules.</p>
+<h2 id="software">Free software</h2><div class="grid" id="soft"></div>
+<h2 id="students">Student freebies</h2><div class="grid" id="stud"></div>
+<h2 id="offers">Software discounts</h2><div class="grid" id="off"></div>
+<h2 id="vpn">Free VPN plans</h2><div class="grid" id="vpns"></div>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,text,p)=>Object.assign(document.createElement(t),{textContent:text||""},p);
+const link=(text,href)=>el("a",text,{href,target:"_blank",rel:"noopener"});
+let games=[];
+function draw(){
+  const q=$("q").value.toLowerCase(),f=$("f").value;
+  const shown=games.filter(g=>g.title.toLowerCase().includes(q)&&(f==="all"||(f==="free"?g.price===0:g.price<5)));
+  $("list").replaceChildren(...shown.map(g=>{
+    const a=el("article"),v=el("p");
+    v.append(el("span",g.verdict,{className:"tag"}));
+    a.append(el("img","",{src:g.image,alt:g.title,loading:"lazy"}),el("h3",g.title),
+      el("p",`${g.store}: ${g.price?"$"+g.price.toFixed(2):"Free"} (${g.off}% off)`),v,el("p",g.text));
+    const prices=Object.entries(g.prices).sort((x,y)=>x[1]-y[1]);
+    if(prices.length){
+      const d=el("details");
+      d.append(el("summary",`Steam by country, lowest: ${prices[0][0]}`),...prices.map(([c,p])=>el("div",`${c}: $${p}`)));
+      a.append(d);
+    }
+    a.append(el("p"),link("Go to deal",g.url));
+    return a;
+  }));
+}
+[["Proton VPN","protonvpn.com","Unlimited data, one device. Best for everyday use."],
+ ["Windscribe","windscribe.com","About 10 GB a month with email. Good for many devices."],
+ ["PrivadoVPN","privadovpn.com","10 GB every 30 days. Lets you pick from its free locations."],
+ ["TunnelBear","tunnelbear.com","2 GB a month. Simple, for light use."]].forEach(([n,d,t])=>{
+  const a=el("article",null,{className:"vpn"}),h=el("h3");
+  h.append(el("img","",{src:`https://www.google.com/s2/favicons?domain=${d}&sz=64`,alt:""}),link(n,"https://"+d));
+  a.append(h,el("p",t));$("vpns").append(a);
+});
+const sections={
+soft:[["Blender","blender.org","3D modelling and animation."],["GIMP","gimp.org","Photo editing."],["Krita","krita.org","Digital painting."],["Inkscape","inkscape.org","Vector graphics and logos."],["Kdenlive","kdenlive.org","Video editing."],["DaVinci Resolve","blackmagicdesign.com/products/davinciresolve","Video editing and colour; has a free version."],["OBS Studio","obsproject.com","Recording and live streaming."],["Audacity","audacityteam.org","Audio recording and editing."],["LibreOffice","libreoffice.org","Documents, sheets and slides."],["VLC","videolan.org","Plays almost any video."],["7-Zip","7-zip.org","Opens and creates zip files."],["VS Code","code.visualstudio.com","Code editor."]],
+stud:[["GitHub Student Pack","education.github.com/pack","Developer tools for verified students."],["JetBrains","jetbrains.com/academy/student-pack","Coding tools for students."],["Figma Education","figma.com/education","Design tool for students and teachers."],["Autodesk Education","autodesk.com/education","3D and CAD software for eligible students."]],
+off:[["Steam software sales","store.steampowered.com/search/?category1=994&specials=1","Software currently on sale on Steam."],["Humble Bundle","humblebundle.com/software","Software bundles."],["Fanatical","fanatical.com/en/bundle","Game and software bundles."]]};
+for(const [id,items] of Object.entries(sections))for(const [n,u,t] of items){
+  const a=el("article");
+  a.append(el("h3",n),el("p",t),link("Visit official site","https://"+u));$(id).append(a);
+}
+$("q").oninput=$("f").onchange=draw;
+fetch("deals.json",{cache:"no-store"}).then(r=>r.json()).then(data=>{
+  games=data.games;$("status").textContent="Updated "+new Date(data.updated).toLocaleString();draw();
+}).catch(()=>$("status").textContent="No deals yet. Run the bot once, then reload.");
+if(matchMedia("(hover:hover) and (prefers-reduced-motion:no-preference)").matches){
+  let last;
+  addEventListener("pointermove",e=>{
+    const c=e.target.closest("article");
+    if(last&&last!==c)last.style.transform="";
+    last=c;if(!c)return;
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    c.style.transform=`perspective(700px) rotateX(${-y*10}deg) rotateY(${x*10}deg) translateY(-4px)`;
+  });
+}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver" in window){
+  const seen=new IntersectionObserver(entries=>entries.forEach(x=>{
+    if(x.isIntersecting)x.target.animate([{opacity:0,translate:"0 90px",scale:.85},{opacity:1,translate:"0 0",scale:1}],{duration:700,easing:"ease-out"});
+  }),{threshold:.15});
+  const watch=()=>document.querySelectorAll("article,h2").forEach(e=>seen.observe(e));
+  watch();
+  new MutationObserver(watch).observe($("list"),{childList:true});
+}
+</script><svg class="mascot" viewBox="0 0 100 120" aria-hidden="true">
+<path d="M50 6v16" stroke="#8c76ff" stroke-width="4"/><circle cx="50" cy="7" r="6" fill="#ffd23f"/>
+<rect x="12" y="20" width="76" height="60" rx="28" fill="#8c76ff"/><rect x="22" y="32" width="56" height="36" rx="17" fill="#171a35"/>
+<ellipse class="eye" cx="38" cy="49" rx="6" ry="8" fill="#6ff5ff"/><ellipse class="eye" cx="62" cy="49" rx="6" ry="8" fill="#6ff5ff"/>
+<path d="M43 61q7 5 14 0" stroke="#6ff5ff" stroke-width="3" fill="none"/>
+<rect x="30" y="82" width="40" height="26" rx="12" fill="#c4268a"/><path d="M38 110v8M62 110v8" stroke="#8c76ff" stroke-width="8" stroke-linecap="round"/>
+</svg>
+</body></html>
