@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GlobalLoot: game deals and free games</title>
+<style>
+:root{color-scheme:light dark;--bg:#f1f2fb;--card:#fff;--ink:#171a35;--mute:#585e82;--line:#d5d8ee;--accent:#5b3df5}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1020;--card:#191c33;--ink:#eef0ff;--mute:#a7acd0;--line:#2c3054;--accent:#8c76ff}}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:linear-gradient(120deg,#2b1a8f,#6a2cd8 60%,#c42f8f);color:#fff;border-radius:20px;padding:44px 24px;text-align:center}
+header h1{margin:0;font-size:clamp(2.4rem,7vw,4rem);letter-spacing:-.02em}header p{margin:8px 0 0;font-size:1.15rem}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+input,select{font:inherit;padding:12px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+input{flex:1;min-width:200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+article{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;transition:transform .2s,box-shadow .2s}
+article:hover{transform:translateY(-4px);box-shadow:0 12px 28px #0004;border-color:var(--accent)}
+article>img{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:10px;background:#0002}
+h3{margin:12px 0 0;line-height:1.3}article p{margin:6px 0}article p,details{color:var(--mute)}
+.tag{background:#ffd23f;color:#171a35;font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:999px}
+a{color:var(--accent);font-weight:700}
+article>a{margin-top:auto;display:block;text-align:center;background:#5b3df5;color:#fff;text-decoration:none;padding:11px;border-radius:10px}
+.vpn img{width:32px;height:32px;vertical-align:middle;margin-right:8px}
+h2{margin-top:40px}
+@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
+</style></head><body>
+<header><h1>🎮 GlobalLoot</h1><p>Great games, smaller prices. Find deals and free games.</p></header>
+<p><a href="#list">Games</a> · <a href="#software">Free software</a> · <a href="#students">Students</a> · <a href="#offers">Discounts</a> · <a href="#vpn">VPNs</a></p>
+<p id="status">Loading deals…</p><div class="bar">
+<input id="q" type="search" placeholder="Search games" aria-label="Search games">
+<select id="f" aria-label="Show"><option value="all">All deals</option><option value="free">Free</option><option value="cheap">Under $5</option></select>
+</div>
+<div class="grid" id="list"></div>
+<p>Country prices are Steam prices converted to US dollars. Buy in your own region: using a VPN to get another region’s price breaks Steam’s rules.</p>
+<h2 id="software">Free software</h2><div class="grid" id="soft"></div>
+<h2 id="students">Student freebies</h2><div class="grid" id="stud"></div>
+<h2 id="offers">Software discounts</h2><div class="grid" id="off"></div>
+<h2 id="vpn">Free VPN plans</h2><div class="grid" id="vpns"></div>
+<script>
+const $=id=>document.getElementById(id);
+const el=(t,text,p)=>Object.assign(document.createElement(t),{textContent:text||""},p);
+const link=(text,href)=>el("a",text,{href,target:"_blank",rel:"noopener"});
+let games=[];
+function draw(){
+  const q=$("q").value.toLowerCase(),f=$("f").value;
+  const shown=games.filter(g=>g.title.toLowerCase().includes(q)&&(f==="all"||(f==="free"?g.price===0:g.price<5)));
+  $("list").replaceChildren(...shown.map(g=>{
+    const a=el("article"),v=el("p");
+    v.append(el("span",g.verdict,{className:"tag"}));
+    a.append(el("img","",{src:g.image,alt:g.title,loading:"lazy"}),el("h3",g.title),
+      el("p",`${g.store}: ${g.price?"$"+g.price.toFixed(2):"Free"} (${g.off}% off)`),v,el("p",g.text));
+    const prices=Object.entries(g.prices).sort((x,y)=>x[1]-y[1]);
+    if(prices.length){
+      const d=el("details");
+      d.append(el("summary",`Steam by country, lowest: ${prices[0][0]}`),...prices.map(([c,p])=>el("div",`${c}: $${p}`)));
+      a.append(d);
+    }
+    a.append(el("p"),link("Go to deal",g.url));
+    return a;
+  }));
+}
+[["Proton VPN","protonvpn.com","Unlimited data, one device. Best for everyday use."],
+ ["Windscribe","windscribe.com","About 10 GB a month with email. Good for many devices."],
+ ["PrivadoVPN","privadovpn.com","10 GB every 30 days. Lets you pick from its free locations."],
+ ["TunnelBear","tunnelbear.com","2 GB a month. Simple, for light use."]].forEach(([n,d,t])=>{
+  const a=el("article",null,{className:"vpn"}),h=el("h3");
+  h.append(el("img","",{src:`https://www.google.com/s2/favicons?domain=${d}&sz=64`,alt:""}),link(n,"https://"+d));
+  a.append(h,el("p",t));$("vpns").append(a);
+});
+const sections={
+soft:[["Blender","blender.org","3D modelling and animation."],["GIMP","gimp.org","Photo editing."],["Krita","krita.org","Digital painting."],["Inkscape","inkscape.org","Vector graphics and logos."],["Kdenlive","kdenlive.org","Video editing."],["DaVinci Resolve","blackmagicdesign.com/products/davinciresolve","Video editing and colour; has a free version."],["OBS Studio","obsproject.com","Recording and live streaming."],["Audacity","audacityteam.org","Audio recording and editing."],["LibreOffice","libreoffice.org","Documents, sheets and slides."],["VLC","videolan.org","Plays almost any video."],["7-Zip","7-zip.org","Opens and creates zip files."],["VS Code","code.visualstudio.com","Code editor."]],
+stud:[["GitHub Student Pack","education.github.com/pack","Developer tools for verified students."],["JetBrains","jetbrains.com/academy/student-pack","Coding tools for students."],["Figma Education","figma.com/education","Design tool for students and teachers."],["Autodesk Education","autodesk.com/education","3D and CAD software for eligible students."]],
+off:[["Steam software sales","store.steampowered.com/search/?category1=994&specials=1","Software currently on sale on Steam."],["Humble Bundle","humblebundle.com/software","Software bundles."],["Fanatical","fanatical.com/en/bundle","Game and software bundles."]]};
+for(const [id,items] of Object.entries(sections))for(const [n,u,t] of items){
+  const a=el("article");
+  a.append(el("h3",n),el("p",t),link("Visit official site","https://"+u));$(id).append(a);
+}
+$("q").oninput=$("f").onchange=draw;
+fetch("deals.json",{cache:"no-store"}).then(r=>r.json()).then(data=>{
+  games=data.games;$("status").textContent="Updated "+new Date(data.updated).toLocaleString();draw();
+}).catch(()=>$("status").textContent="No deals yet. Run the bot once, then reload.");
+</script></body></html>
